@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the Kiến Tính landing page as a single anchored route, with page content and interaction components under `src/components/`; this is a frontend-only brochure site with no backend state.
