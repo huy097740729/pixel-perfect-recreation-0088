@@ -35,6 +35,7 @@
   --color-surface-green: var(--surface-green);
   --color-surface-teal: var(--surface-teal);
   --color-info: var(--info);
+  --color-industrial: var(--industrial);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -67,6 +68,7 @@
   --surface-green: oklch(0.95851 0.01655 162.749);
   --surface-teal: oklch(0.95918 0.01501 186.694);
   --info: oklch(0.73336 0.09903 186.043);
+  --industrial: oklch(0.22 0.027 163);
   --chart-1: oklch(0.44192 0.11216 152.788);
   --chart-2: oklch(0.65797 0.15671 156.86);
   --chart-3: oklch(0.73336 0.09903 186.043);
@@ -110,11 +112,40 @@
   background:
     linear-gradient(
       90deg,
-      oklch(0.44192 0.11216 152.788 / 97%) 0%,
-      oklch(0.44192 0.11216 152.788 / 90%) 45%,
-      oklch(0.44192 0.11216 152.788 / 58%) 100%
+      color-mix(in oklab, var(--industrial) 96%, transparent) 0%,
+      color-mix(in oklab, var(--industrial) 83%, transparent) 45%,
+      color-mix(in oklab, var(--industrial) 32%, transparent) 100%
     ),
-    oklch(0.44192 0.11216 152.788 / 35%);
+    color-mix(in oklab, var(--industrial) 20%, transparent);
+}
+
+.site-header {
+  box-shadow: 0 4px 24px color-mix(in oklab, var(--industrial) 4%, transparent);
+}
+.site-footer {
+  background: var(--industrial);
+}
+.footer-logo {
+  filter: brightness(0) invert(1);
+}
+.service-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--secondary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease;
+}
+.service-card:hover::after {
+  transform: scaleX(1);
+}
+.location-card {
+  background: linear-gradient(110deg, var(--background) 65%, var(--surface-green));
+}
+.hero-section {
+  border-bottom: 4px solid var(--accent);
 }
 
 .map-grid {

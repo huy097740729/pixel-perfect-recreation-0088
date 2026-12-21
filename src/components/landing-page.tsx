@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 
-import logoAsset from "@/assets/kien-tinh-logo.png.asset.json";
+import logoAsset from "@/assets/kien-tinh-transparent.png.asset.json";
 import heroAsset from "@/assets/hero.webp.asset.json";
 import warehouseAsset from "@/assets/warehouse.webp.asset.json";
 import workshopAsset from "@/assets/workshop.webp.asset.json";
@@ -41,6 +41,8 @@ const navigation = [
   { label: "Quy trình", href: "#quy-trinh" },
   { label: "Liên hệ", href: "#lien-he" },
 ];
+
+const companyMapUrl = "https://maps.app.goo.gl/mow1RrBDa3NMYv5w5";
 
 const stats = [
   { value: "120+", label: "Công trình phục vụ" },
@@ -239,7 +241,7 @@ function Logo({ footer = false }: { footer?: boolean }) {
         event.preventDefault();
         scrollToSection("#trang-chu");
       }}
-      className={`flex shrink-0 items-center gap-3 ${footer ? "rounded-lg bg-background px-4 py-2.5" : ""}`}
+      className={`flex w-fit shrink-0 items-center gap-3 ${footer ? "footer-brand" : ""}`}
       aria-label="Kiến Tính — về đầu trang"
     >
       <img
@@ -247,10 +249,10 @@ function Logo({ footer = false }: { footer?: boolean }) {
         alt="Logo Kiến Tính"
         width="171"
         height="100"
-        className={footer ? "h-11 w-auto" : "h-12 w-auto sm:h-14"}
+        className={footer ? "footer-logo h-14 w-auto" : "h-12 w-auto sm:h-14"}
       />
       {footer ? (
-        <span className="hidden border-l border-border pl-3 text-xs leading-5 font-bold text-primary sm:block">
+        <span className="hidden border-l border-primary-foreground/25 pl-3 text-xs leading-5 font-bold text-primary-foreground sm:block">
           CÔNG TY TNHH TMDV
           <br />
           KIẾN TÍNH
@@ -281,7 +283,7 @@ export function LandingPage() {
         </span>
       ) : null}
 
-      <header className="sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-md">
+      <header className="site-header sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-md">
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
           <Logo />
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Điều hướng chính">
@@ -343,7 +345,7 @@ export function LandingPage() {
       <main>
         <section
           id="trang-chu"
-          className="relative isolate flex min-h-[690px] items-center overflow-hidden bg-primary"
+          className="hero-section relative isolate flex min-h-[690px] items-center overflow-hidden bg-primary"
         >
           <img
             src={heroAsset.url}
@@ -356,18 +358,20 @@ export function LandingPage() {
           <div className="hero-overlay absolute inset-0 -z-10" />
           <div className="absolute top-0 right-0 -z-10 hidden h-full w-1/3 border-l border-primary-foreground/10 lg:block" />
           <div className="mx-auto w-full max-w-7xl px-5 py-24 sm:px-8 sm:py-28 lg:px-10">
-            <div className="max-w-4xl">
+            <div className="max-w-3xl">
               <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-primary-foreground/25 bg-primary-foreground/10 px-4 py-2 text-xs font-bold tracking-[0.14em] text-primary-foreground uppercase backdrop-blur-sm">
                 <Factory className="size-4 text-accent" aria-hidden="true" />
                 Nhà máy Kiến Tính
               </div>
               <h1 className="text-4xl leading-[1.15] font-extrabold tracking-tight text-primary-foreground text-balance sm:text-5xl lg:text-[3.7rem]">
-                Cấp phát vật tư, công cụ dụng cụ và gia công sửa chữa kỹ thuật
+                Vững nguồn lực.
+                <br />
+                <span className="text-accent">Bền công trình.</span>
               </h1>
               <div className="mt-7 h-1.5 w-24 rounded-full bg-accent" />
               <p className="mt-7 max-w-2xl text-lg leading-8 text-primary-foreground/85 sm:text-xl">
-                Phục vụ các công trình xây dựng nhanh chóng, chính xác và minh bạch — từ kho trung
-                tâm đến hiện trường.
+                Cấp phát vật tư, công cụ dụng cụ và gia công sửa chữa kỹ thuật — nhanh chóng, chính
+                xác, minh bạch từ kho trung tâm đến hiện trường.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <a
@@ -404,7 +408,7 @@ export function LandingPage() {
                     key={stat.label}
                     className={`px-3 text-center sm:px-6 ${index > 0 ? "lg:border-l lg:border-border" : ""} ${index % 2 === 1 ? "border-l border-border" : ""}`}
                   >
-                    <p className="text-3xl font-extrabold tracking-tight text-accent sm:text-4xl">
+                    <p className="text-3xl font-extrabold tracking-tight text-primary sm:text-4xl">
                       {stat.value}
                     </p>
                     <p className="mt-2 text-xs leading-5 font-semibold text-muted-foreground sm:text-sm">
@@ -497,7 +501,7 @@ export function LandingPage() {
             <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {services.map((service, index) => (
                 <Reveal key={service.title} delay={index * 80}>
-                  <article className="group relative h-full overflow-hidden rounded-xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-secondary/40 hover:shadow-xl hover:shadow-primary/8 sm:p-7">
+                  <article className="service-card group relative h-full overflow-hidden rounded-xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-secondary/40 hover:shadow-xl hover:shadow-primary/8 sm:p-7">
                     <div className="flex items-start justify-between">
                       <span className="flex size-13 items-center justify-center rounded-lg bg-primary text-primary-foreground transition-colors group-hover:bg-secondary">
                         <service.icon className="size-6" aria-hidden="true" />
@@ -683,7 +687,19 @@ export function LandingPage() {
                       </span>
                       <div>
                         <p className="text-xs text-primary-foreground/60">{item.label}</p>
-                        <p className="mt-1 font-bold">Đang cập nhật</p>
+                        {item.label === "Địa chỉ" ? (
+                          <a
+                            href={companyMapUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-1 inline-flex items-center gap-2 font-bold text-primary-foreground underline decoration-primary-foreground/40 underline-offset-4 hover:text-accent"
+                          >
+                            Xem vị trí trên Google Maps{" "}
+                            <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                          </a>
+                        ) : (
+                          <p className="mt-1 font-bold">Đang cập nhật</p>
+                        )}
                       </div>
                     </div>
                   ))}
@@ -777,15 +793,32 @@ export function LandingPage() {
             </div>
 
             <Reveal className="mt-6">
-              <div className="map-grid relative flex min-h-56 items-center justify-center overflow-hidden rounded-xl border border-border bg-surface-green p-8 text-center">
-                <div className="relative z-10 rounded-lg border border-border bg-background/95 px-6 py-5 shadow-md">
-                  <span className="mx-auto flex size-11 items-center justify-center rounded-full bg-accent text-accent-foreground">
-                    <MapPin className="size-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-3 font-extrabold text-primary">Bản đồ Nhà máy Kiến Tính</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    Vị trí bản đồ đang được cập nhật
-                  </p>
+              <div className="location-card relative overflow-hidden rounded-2xl border border-border bg-background p-7 sm:p-10">
+                <div className="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-center gap-5">
+                    <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-surface-green text-primary">
+                      <MapPin className="size-7" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="text-xs font-bold tracking-widest text-muted-foreground uppercase">
+                        Vị trí công ty
+                      </p>
+                      <h3 className="mt-2 text-xl font-extrabold text-primary">
+                        Nhà máy Kiến Tính
+                      </h3>
+                      <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                        Mở vị trí chính xác và tìm đường đến nhà máy trên Google Maps.
+                      </p>
+                    </div>
+                  </div>
+                  <a
+                    href={companyMapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-secondary"
+                  >
+                    Chỉ đường đến nhà máy <ArrowRight className="size-4" aria-hidden="true" />
+                  </a>
                 </div>
               </div>
             </Reveal>
@@ -793,7 +826,7 @@ export function LandingPage() {
         </section>
       </main>
 
-      <footer className="bg-primary text-primary-foreground">
+      <footer className="site-footer bg-primary text-primary-foreground">
         <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-10">
           <div className="grid gap-10 border-b border-primary-foreground/15 pb-10 md:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_1fr]">
             <div>
